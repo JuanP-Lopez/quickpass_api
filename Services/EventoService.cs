@@ -155,16 +155,16 @@ public class EventoService : IEventoService
 
         return new EventoDetallesResponse
         {
-          Id = evento.Id,
-          Nombre = evento.Nombre,
-          Descripcion = evento.Descripcion,
-          Fecha = evento.Fecha,
-          Hora_Inicio = evento.Hora_Inicio,
-          Hora_Final = evento.Hora_Final,
+            Id = evento.Id,
+            Nombre = evento.Nombre,
+            Descripcion = evento.Descripcion,
+            Fecha = evento.Fecha,
+            Hora_Inicio = evento.Hora_Inicio,
+            Hora_Final = evento.Hora_Final,
 
-          SlotsDisponibles = evento.Slots.Count(s => s.estado == "Disponible"),
+            SlotsDisponibles = evento.Slots.Count(s => s.estado == "Disponible"),
 
-          Slots = evento.Slots.OrderBy(s => s.hora_inicio)
+            Slots = evento.Slots.OrderBy(s => s.hora_inicio)
             .Select(s => new SlotResponse
             {
                 Id = s.id,
@@ -174,5 +174,39 @@ public class EventoService : IEventoService
             })
             .ToList()
         };
+    }
+
+    public async Task<bool> EliminarEvento(int Id_Evento, int Id_Administrador)
+    {
+
+        using var transaction = await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+
+            var evento = await _context.Eventos.Include(e => e.Slots).FirstOrDefaultAsync(
+                e => e.Id == Id_Evento && e.Id_Administrador == Id_Administrador
+            );
+
+            if (evento == null)
+            {
+                return false;
+            }
+
+            _context.Slots.RemoveRange(evento.Slots);
+
+            _context.Eventos.Remove(evento);
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return true;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
     }
 }

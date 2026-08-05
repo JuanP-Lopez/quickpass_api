@@ -90,4 +90,19 @@ public class EventoController : ControllerBase
         }
         return Ok(evento);
     }
+
+    [HttpDelete("eliminar")]
+    public async Task<IActionResult> EliminarEvento([FromBody] EliminarEventoRequest request)
+    {
+        Console.WriteLine("====Entrando a eliminar evento====");
+
+        var eliminado = await _eventoService.EliminarEvento(request.Id_Evento, request.Id_Administrador);
+
+        if (eliminado == false)
+        {
+            return NotFound();
+        }
+
+        return Ok(eliminado);
+    }
 }
