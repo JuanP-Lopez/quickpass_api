@@ -6,5 +6,7 @@ public class TurnoResponse
     public string NombreEvento { get; set; } = "";
     public string Descripcion { get; set; } = "";
     public DateOnly Fecha { get; set; }
+    public TimeOnly HoraInicio { get; set; }
+    public TimeOnly HoraFinal { get; set; }
     public string Estado { get; set; } = "";
 }

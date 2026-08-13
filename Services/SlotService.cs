@@ -14,10 +14,10 @@ public class SlotService : ISlotService
         _context = context;
     }
 
-    public async Task<bool> ReservarSlot (int IdSlot, int IdUsuario )
+    public async Task<bool> ReservarSlot(int IdSlot, int IdUsuario)
     {
         var slot = await _context.Slots.FirstOrDefaultAsync(s => s.id == IdSlot);
-        
+
         if (slot == null)
         {
             return false;
@@ -45,7 +45,7 @@ public class SlotService : ISlotService
         return true;
     }
 
-    public async Task<List<TurnoResponse>> ObtenerTurnosUsuario (int IdUsuario )
+    public async Task<List<TurnoResponse>> ObtenerTurnosUsuario(int IdUsuario)
     {
         return await _context.Slots
             .Where(s => s.Id_Usuario == IdUsuario)
@@ -58,6 +58,8 @@ public class SlotService : ISlotService
                 NombreEvento = s.Evento.Nombre,
                 Descripcion = s.Evento.Descripcion,
                 Fecha = s.Evento.Fecha,
+                HoraInicio = s.hora_inicio,
+                HoraFinal = s.hora_final,
                 Estado = s.estado
             })
             .ToListAsync();
@@ -80,7 +82,7 @@ public class SlotService : ISlotService
                 Evento = s.Evento.Nombre,
                 Fecha = s.Evento.Fecha,
                 Hora_Inicio = s.Evento.Hora_Inicio,
-                Hora_Final =  s.Evento.Hora_Final,
+                Hora_Final = s.Evento.Hora_Final,
                 IdUsuario = s.usuario.Id,
                 NombreUsuario = s.usuario.Nombre,
                 ApellidoUsuario = s.usuario.Apellido,
@@ -90,7 +92,7 @@ public class SlotService : ISlotService
             .ToListAsync();
     }
 
-    public async Task<bool> AceptarSlot (int IdSlot)
+    public async Task<bool> AceptarSlot(int IdSlot)
     {
         var slot = await _context.Slots.FirstOrDefaultAsync(
             s => s.id == IdSlot
@@ -108,7 +110,7 @@ public class SlotService : ISlotService
         return true;
     }
 
-    public async Task<bool> RechazarSlot (int IdSlot)
+    public async Task<bool> RechazarSlot(int IdSlot)
     {
         var slot = await _context.Slots.FirstOrDefaultAsync(
             s => s.id == IdSlot
