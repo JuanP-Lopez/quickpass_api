@@ -15,11 +15,11 @@ public class SlotService : ISlotService
     }
 
     private string GenerarPin()
-{
-    return Random.Shared
-        .Next(0, 1_000_000)
-        .ToString("D6");
-}
+    {
+        return Random.Shared
+            .Next(0, 1_000_000)
+            .ToString("D6");
+    }
 
     public async Task<bool> ReservarSlot(int IdSlot, int IdUsuario)
     {
@@ -140,7 +140,14 @@ public class SlotService : ISlotService
 
     public async Task<List<TurnoAsignadoResponse>> ObtenerTurnosAsignadosHoy(int idAdministrador)
     {
-        var hoy = DateOnly.FromDateTime(DateTime.Now);
+        var zonaMexico = TimeZoneInfo.FindSystemTimeZoneById("America/Monterrey");
+
+        var ahoraMexico = TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.UtcNow,
+            zonaMexico
+        );
+
+        var hoy = DateOnly.FromDateTime(ahoraMexico);
 
         Console.WriteLine($"Administrador: {idAdministrador}");
         Console.WriteLine($"Fecha utilizada: {hoy}");
