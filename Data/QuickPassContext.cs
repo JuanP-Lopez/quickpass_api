@@ -35,6 +35,10 @@ public class QuickPassContext : DbContext
 
         modelBuilder.Entity<Slot>().ToTable("slots");
 
+        modelBuilder.Entity<Slot>()
+            .Property(s => s.Pin)
+            .HasColumnName("pin");
+
         modelBuilder.Entity<Usuario>().HasOne(u => u.Rol).WithMany(r => r.Usuarios).HasForeignKey(u => u.RolId);
 
         modelBuilder.Entity<Usuario>().Property(u => u.Password).HasColumnName("Password");
@@ -42,7 +46,7 @@ public class QuickPassContext : DbContext
         modelBuilder.Entity<Evento>().HasOne<Usuario>().WithMany().HasForeignKey(e => e.Id_Administrador);
 
         modelBuilder.Entity<Slot>().HasOne(s => s.Evento).WithMany(e => e.Slots).HasForeignKey(s => s.id_evento);
-        
+
         modelBuilder.Entity<Slot>().HasOne(s => s.usuario).WithMany().HasForeignKey(s => s.Id_Usuario).OnDelete(DeleteBehavior.SetNull);
     }
 }

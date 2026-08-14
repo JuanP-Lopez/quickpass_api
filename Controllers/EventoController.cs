@@ -82,13 +82,32 @@ public class EventoController : ControllerBase
     public async Task<IActionResult> ObtenerEvento(int id)
     {
         Console.WriteLine($"===== OBTENER EVENTO POR ID: {id} =====");
-        var evento = await _eventoService.ObtenerEventoPorId(id);
 
-        if (evento == null)
+        try
         {
-            return NotFound();
+            var evento = await _eventoService.ObtenerEventoPorId(id);
+
+            if (evento == null)
+            {
+                return NotFound(new
+                {
+                    mensaje = "Evento no encontrado"
+                });
+            }
+
+            return Ok(evento);
         }
-        return Ok(evento);
+        catch (Exception ex)
+        {
+            Console.WriteLine("===== ERROR =====");
+            Console.WriteLine(ex.ToString());
+
+            return StatusCode(500, new
+            {
+                mensaje = "Error interno",
+                error = ex.Message
+            });
+        }
     }
 
     [HttpDelete("eliminar")]

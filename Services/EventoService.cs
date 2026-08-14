@@ -169,7 +169,7 @@ public class EventoService : IEventoService
             {
                 Id = s.id,
                 Hora_Inicio = s.hora_inicio,
-                Hora_Final = s.hora_final,
+                Hora_Final = s.hora_final,  
                 Estado = s.estado
             })
             .ToList()
