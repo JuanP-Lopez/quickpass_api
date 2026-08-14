@@ -18,4 +18,5 @@ public class TurnoAsignadoResponse
     public string Correo { get; set; } = "";
 
     public string Estado { get; set; } = "";
+    public string? Pin { get; set; }
 }

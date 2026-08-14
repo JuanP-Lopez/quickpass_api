@@ -9,4 +9,5 @@ public class TurnoResponse
     public TimeOnly HoraInicio { get; set; }
     public TimeOnly HoraFinal { get; set; }
     public string Estado { get; set; } = "";
+    public string? Pin { get; set; }
 }

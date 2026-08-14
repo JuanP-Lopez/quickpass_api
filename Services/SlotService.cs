@@ -68,7 +68,8 @@ public class SlotService : ISlotService
                 Fecha = s.Evento.Fecha,
                 HoraInicio = s.hora_inicio,
                 HoraFinal = s.hora_final,
-                Estado = s.estado
+                Estado = s.estado,
+                Pin = s.Pin
             })
             .ToListAsync();
     }
@@ -172,7 +173,8 @@ public class SlotService : ISlotService
                 ApellidoUsuario = s.usuario.Apellido,
                 Correo = s.usuario.Correo,
 
-                Estado = s.estado
+                Estado = s.estado,
+                Pin = s.Pin
             })
             .ToListAsync();
 
