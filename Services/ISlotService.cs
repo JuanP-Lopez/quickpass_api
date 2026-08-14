@@ -15,4 +15,10 @@ public interface ISlotService
 
     Task <bool> RechazarSlot (int IdSlot);
 
+    Task<List<TurnoAsignadoResponse>> ObtenerTurnosAsignadosHoy(int idAdministrador);
+
+    Task <bool> AsistioSlot (int IdSlot);
+
+    Task <bool> NoAsistioSlot (int IdSlot);
+
 }

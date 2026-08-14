@@ -10,5 +10,5 @@ public class Slot
     public Evento? Evento { get; set; }
     public int? Id_Usuario { get; set; }
     public Usuario? usuario { get; set; }
-
+    public string? Pin { get; set; }
 }

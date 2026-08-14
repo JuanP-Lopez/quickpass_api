@@ -14,6 +14,13 @@ public class SlotService : ISlotService
         _context = context;
     }
 
+    private string GenerarPin()
+{
+    return Random.Shared
+        .Next(0, 1_000_000)
+        .ToString("D6");
+}
+
     public async Task<bool> ReservarSlot(int IdSlot, int IdUsuario)
     {
         var slot = await _context.Slots.FirstOrDefaultAsync(s => s.id == IdSlot);
@@ -39,6 +46,7 @@ public class SlotService : ISlotService
 
         slot.Id_Usuario = IdUsuario;
         slot.estado = "En espera";
+        slot.Pin = GenerarPin();
 
         await _context.SaveChangesAsync();
 
@@ -122,6 +130,87 @@ public class SlotService : ISlotService
         }
 
         slot.estado = "Disponible";
+        slot.Id_Usuario = null;
+
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<List<TurnoAsignadoResponse>> ObtenerTurnosAsignadosHoy(int idAdministrador)
+    {
+        var hoy = DateOnly.FromDateTime(DateTime.Now);
+
+        Console.WriteLine($"Administrador: {idAdministrador}");
+        Console.WriteLine($"Fecha utilizada: {hoy}");
+
+        var turnos = await _context.Slots
+            .Include(s => s.Evento)
+            .Include(s => s.usuario)
+            .Where(s =>
+                s.Evento != null &&
+                s.Evento.Id_Administrador == idAdministrador &&
+                s.Evento.Fecha == hoy &&
+                s.estado == "Asignado" &&
+                s.Id_Usuario != null
+            )
+            .OrderBy(s => s.hora_inicio)
+            .Select(s => new TurnoAsignadoResponse
+            {
+                IdSlot = s.id,
+
+                IdEvento = s.Evento!.Id,
+                Evento = s.Evento.Nombre,
+                DescripcionEvento = s.Evento.Descripcion,
+
+                Fecha = s.Evento.Fecha,
+                HoraInicio = s.hora_inicio,
+                HoraFinal = s.hora_final,
+
+                IdUsuario = s.Id_Usuario!.Value,
+                NombreUsuario = s.usuario!.Nombre,
+                ApellidoUsuario = s.usuario.Apellido,
+                Correo = s.usuario.Correo,
+
+                Estado = s.estado
+            })
+            .ToListAsync();
+
+        Console.WriteLine($"Turnos encontrados: {turnos.Count}");
+
+        return turnos;
+    }
+
+    public async Task<bool> AsistioSlot(int IdSlot)
+    {
+        var slot = await _context.Slots.FirstOrDefaultAsync(
+            s => s.id == IdSlot
+        );
+
+        if (slot == null)
+        {
+            return false;
+        }
+
+        slot.estado = "Asistio";
+
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
+    public async Task<bool> NoAsistioSlot(int IdSlot)
+    {
+        var slot = await _context.Slots.FirstOrDefaultAsync(
+            s => s.id == IdSlot
+        );
+
+        if (slot == null)
+        {
+            return false;
+        }
+
+        slot.estado = "No Asistio";
         slot.Id_Usuario = null;
 
         await _context.SaveChangesAsync();

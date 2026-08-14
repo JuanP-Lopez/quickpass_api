@@ -52,7 +52,7 @@ public class SlotController : ControllerBase
     }
 
     [HttpGet("solicitudes/{id}")]
-    public async Task<IActionResult> ObtenerSolicitudes (int id)
+    public async Task<IActionResult> ObtenerSolicitudes(int id)
     {
         var solicitudes = await _slotService.ObtenerSolicitudes(id);
 
@@ -60,7 +60,8 @@ public class SlotController : ControllerBase
     }
 
     [HttpPut("aceptar")]
-    public async Task<IActionResult> AceptarSlot([FromBody] ActualizarSlotRequest request){
+    public async Task<IActionResult> AceptarSlot([FromBody] ActualizarSlotRequest request)
+    {
         var ok = await _slotService.AceptarSlot(request.IdSlot);
 
         if (!ok)
@@ -83,5 +84,55 @@ public class SlotController : ControllerBase
         }
 
         return Ok();
+    }
+
+    [HttpGet("hoy")]
+    public async Task<IActionResult> ObtenerTurnosAsignadosHoy([FromQuery] int idAdministrador)
+    {
+
+        Console.WriteLine("Ingresando a recuperar turnos de hoy");
+
+        var turnos = await _slotService
+            .ObtenerTurnosAsignadosHoy(idAdministrador);
+
+        return Ok(turnos);
+    }
+
+    [HttpPut("asistio")]
+    public async Task<IActionResult> AsistioSlot([FromBody] ActualizarSlotRequest request)
+    {
+        Console.WriteLine("===Ingresando confirmar asistencia turno===");
+        var ok = await _slotService.AsistioSlot(request.IdSlot);
+
+        if (!ok)
+        {
+            return NotFound();
+        }
+
+        return Ok(new
+        {
+            success = true,
+            idSlot = request.IdSlot,
+            estado = "Asistio"
+        });
+    }
+
+    [HttpPut("noasistio")]
+    public async Task<IActionResult> NoAsistioSlot([FromBody] ActualizarSlotRequest request)
+    {
+        Console.WriteLine("===Ingresando confirmar la no asistencia turno===");
+        var ok = await _slotService.NoAsistioSlot(request.IdSlot);
+
+        if (!ok)
+        {
+            return NotFound();
+        }
+
+        return Ok(new
+        {
+            success = true,
+            idSlot = request.IdSlot,
+            estado = "No Asistio"
+        });
     }
 }

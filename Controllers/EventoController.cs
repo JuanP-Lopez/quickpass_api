@@ -42,7 +42,7 @@ public class EventoController : ControllerBase
             });
         }
 
-        if (request?.Fecha < DateOnly.FromDateTime(DateTime.Today))
+        if (request?.Fecha < request.FechaActual)
         {
             return BadRequest(new
             {
