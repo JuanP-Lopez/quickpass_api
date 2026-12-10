@@ -677,11 +677,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\lopez\\Escritorio\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
+      "projectUniqueName": "C:\\Users\\lopez\\Escritorio\\Practicas\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
       "projectName": "quickpass_api",
-      "projectPath": "C:\\Users\\lopez\\Escritorio\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
+      "projectPath": "C:\\Users\\lopez\\Escritorio\\Practicas\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
       "packagesPath": "C:\\Users\\lopez\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\lopez\\Escritorio\\QUICKPASS\\quickpass_api\\obj\\",
+      "outputPath": "C:\\Users\\lopez\\Escritorio\\Practicas\\QUICKPASS\\quickpass_api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\lopez\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -754,7 +754,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.110/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.113/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

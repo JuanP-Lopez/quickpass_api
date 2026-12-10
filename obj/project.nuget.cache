@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "skfizu1mPEM=",
+  "dgSpecHash": "mx0euyqW1us=",
   "success": true,
-  "projectFilePath": "C:\\Users\\lopez\\Escritorio\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
+  "projectFilePath": "C:\\Users\\lopez\\Escritorio\\Practicas\\QUICKPASS\\quickpass_api\\quickpass_api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\lopez\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\lopez\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.9\\microsoft.entityframeworkcore.10.0.9.nupkg.sha512",
